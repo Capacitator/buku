@@ -695,9 +695,10 @@ def test_is_nongeneric_url(url, exp_res):
     ('', None, ','), ('', 'new tag', ',new tag,'),
     ('foo, bar, baz', None, ',bar,baz,foo,'),
     ('foo, bar, baz', 'new tag', ',bar,baz,foo,new tag,'),
+    ('c (language), foo [bar]', None, ',c (language),foo [bar],'),
 ])
 @pytest.mark.parametrize('title', ['Bookmark title', '', None])
-@pytest.mark.parametrize('url', ['http://example.com', 'javascript:void(0)', ''])
+@pytest.mark.parametrize('url', ['http://example.com', 'http://example.com/foo_(bar)', 'javascript:void(0)', ''])
 def test_import_md(tmpdir, url, title, tags, newtag, exp_tags):
     from buku import import_md
 
